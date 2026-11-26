@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Plume - Création</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-plume">
+
+    <nav class="barre-navigation">
+        <a href="index.html"><i class="fa-solid fa-book-open"></i> Accueil</a>
+        <a href="plume.html" id="nav-plume" class="lien-actif"><i class="fa-solid fa-pen-nib"></i> Plume</a>
+        <a href="profil.html"><i class="fa-regular fa-user"></i> Mon Profil</a>
+    </nav>
+
+    <main class="conteneur-atelier">
+        
+        <div class="en-tete-atelier">
+            <h2><i class="fa-solid fa-feather"></i> Atelier de Création</h2>
+            <p>Donnez vie à vos idées, de l'esquisse à la publication.</p>
+        </div>
+
+        <div class="onglets-auth" style="margin-bottom: 30px;">
+            <button id="tab-ecrire" class="onglet-auth actif"><i class="fa-solid fa-keyboard"></i> Écrire</button>
+            <button id="tab-projets" class="onglet-auth"><i class="fa-solid fa-folder-open"></i> Projets</button>
+            <button id="tab-brouillons" class="onglet-auth"><i class="fa-solid fa-file-lines"></i> Brouillons</button>
+            <button id="tab-parchemin" class="onglet-auth" style="display: none; color: #b45309; font-weight: bold;"><i class="fa-solid fa-scroll"></i> Parchemin (IA)</button>
+        </div>
+
+        <!-- VUE 1 : BLOC-NOTES -->
+        <div id="vue-ecrire" class="vue-atelier">
+            <div class="outils-importation">
+                <label class="zone-importation">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Importer une œuvre (.txt, .docx)</span>
+                    <input type="file" id="fichier-import" accept=".txt,.docx">
+                </label>
+            </div>
+
+            <div class="zone-bloc-notes">
+                <input type="text" id="plume-titre" placeholder="Titre de votre œuvre...">
+                <div class="compteurs">
+                    <span id="compte-mots">0 mots</span> | <span id="compte-caracteres">0 caractères</span>
+                </div>
+                <textarea id="plume-texte" placeholder="Il était une fois..."></textarea>
+                
+                <div class="actions-bloc-notes">
+                    <button id="btn-save-projet" class="btn-secondaire"><i class="fa-solid fa-floppy-disk"></i> Enregistrer projet</button>
+                    <button id="btn-oeuvre-prete" class="bouton-tiktok" style="width: auto;"><i class="fa-solid fa-check"></i> Envoyer aux Brouillons</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VUE 2 : PROJETS -->
+        <div id="vue-projets" class="vue-atelier" style="display: none;">
+            <h3>Vos projets en cours</h3>
+            <div id="liste-projets" class="grille-documents"></div>
+        </div>
+
+        <!-- VUE 3 : BROUILLONS -->
+        <div id="vue-brouillons" class="vue-atelier" style="display: none;">
+            <h3>Vos Brouillons (Œuvres prêtes)</h3>
+            <div id="liste-brouillons" class="grille-documents"></div>
+        </div>
+
+        <!-- VUE 4 : PARCHEMIN (IA ASSISTANT) -->
+        <div id="vue-parchemin" class="vue-atelier" style="display: none;">
+            <div class="en-tete-parchemin">
+                <h3 style="color: #b45309; font-family: 'Playfair Display', serif;"><i class="fa-solid fa-scroll"></i> Parchemin - Assistant Littéraire</h3>
+                <p style="font-size: 13px; color: #64748b;">Discutez avec votre assistant pour développer votre intrigue, vos personnages ou vaincre la page blanche.</p>
+            </div>
+            
+            <div class="boite-chat">
+                <div id="chat-messages" class="messages-parchemin">
+                    <div class="message msg-ai">
+                        <div class="msg-bulle">
+                            Salutations ! Je suis <strong>Parchemin</strong>. Mon cerveau est en cours de développement, mais je suis prêt à vous assister. Parlez-moi de votre "personnage", de votre "intrigue", ou demandez-moi un "titre" !
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-zone">
+                    <input type="text" id="input-parchemin" placeholder="Ex: Aide-moi à trouver un défaut pour mon héros principal..." onkeypress="gererToucheParchemin(event)">
+                    <button onclick="envoyerMessageParchemin()" class="btn-publier-com" style="width: 50px;"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 📚 BIBLIOTHÈQUE EXTERNE POUR LIRE LES FICHIERS WORD (.DOCX) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>

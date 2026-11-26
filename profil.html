@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil - Plume & Papier</title>
+    <meta name="description" content="Plume & Papier est la plateforme littéraire unique. Elle offre un Salon de Lecture pour découvrir des œuvres, et un Atelier d'écriture exclusif pour les Poètes. Grâce à un système de progression par le mérite, les utilisateurs évoluent du statut de Lecteur à celui de Poète selon leur activité réelle. Rejoignez notre superbe communauté de créateurs !">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-profil">
+
+    <nav class="barre-navigation">
+        <a href="index.html"><i class="fa-solid fa-book-open"></i> Accueil</a>
+        <a href="plume.html" id="nav-plume" style="display: none;"><i class="fa-solid fa-pen-nib"></i> Plume</a>
+        <a href="profil.html" class="lien-actif"><i class="fa-regular fa-user"></i> Mon Profil</a>
+    </nav>
+
+    <main class="conteneur-mobile">
+        
+        <div class="en-tete-profil" id="bloc-entete-profil" style="display: none;">
+            <div class="couverture-profil"></div>
+            <div class="avatar-conteneur">
+                <div class="avatar-anonyme" id="avatar-visuel"><i class="fa-solid fa-user-astronaut"></i></div>
+            </div>
+            <h2 id="nom-utilisateur" class="pseudo">@Anonyme</h2>
+            <span id="grade-utilisateur" class="badge-grade">Visiteur</span>
+            <p id="texte-bio-profil" class="bio-profil">"Écrivain dans l'âme, rêveur au quotidien."</p>
+            
+            <div class="statistiques">
+                <div class="stat"><strong id="stat-abonnes">0</strong><span>Abonnés</span></div>
+                <div class="stat"><strong id="stat-oeuvres">0</strong><span>Oeuvres</span></div>
+                <div class="stat"><strong id="stat-likes">0</strong><span>J'aime</span></div>
+            </div>
+
+            <div class="boutons-profil">
+                <button id="btn-modifier-profil" class="btn-profil-action">Modifier le profil</button>
+                <button id="btn-deconnexion" class="btn-profil-action" style="background-color: #fee2e2; color: #ef4444; flex: 0.3;" title="Se déconnecter"><i class="fa-solid fa-power-off"></i></button>
+                <button class="btn-profil-icon"><i class="fa-solid fa-share-nodes"></i></button>
+            </div>
+
+            <div class="onglets-profil" id="bloc-onglets-profil">
+                <div class="onglet onglet-actif" id="tab-profil-oeuvres"><i class="fa-solid fa-book-open"></i> Œuvres</div>
+                <!-- 🔖 ID AJOUTÉ POUR LES FAVORIS -->
+                <div class="onglet" id="tab-profil-favoris"><i class="fa-solid fa-heart"></i> Favoris</div>
+                <div class="onglet" id="tab-profil-objectifs"><i class="fa-solid fa-bullseye"></i> Objectifs</div>
+                <div class="onglet" id="tab-profil-admin" style="display: none; color: #ef4444; font-weight: bold;"><i class="fa-solid fa-bolt"></i> GODMODE</div>
+            </div>
+        </div>
+
+        <div id="zone-connexion" class="zone-connexion">
+            <h3>Bienvenue sur Plume & Papier</h3>
+            <div class="onglets-auth">
+                <button id="btn-tab-login" class="onglet-auth actif">Connexion</button>
+                <button id="btn-tab-register" class="onglet-auth">Inscription</button>
+            </div>
+            <form id="form-login" class="formulaire-auth">
+                <div class="groupe-input"><i class="fa-solid fa-envelope"></i><input type="email" id="log-email" placeholder="Adresse e-mail" required></div>
+                <div class="groupe-input"><i class="fa-solid fa-lock"></i><input type="password" id="log-pass" placeholder="Mot de passe" required></div>
+                <button type="button" id="btn-login-submit" class="bouton-tiktok">Se connecter</button>
+            </form>
+            <form id="form-register" class="formulaire-auth" style="display: none;">
+                <div class="groupe-input"><i class="fa-solid fa-id-card"></i><input type="text" id="reg-nom" placeholder="Nom complet (Resté privé)" required></div>
+                <div class="groupe-input"><i class="fa-solid fa-envelope"></i><input type="email" id="reg-email" placeholder="Adresse e-mail" required></div>
+                <div class="groupe-input"><i class="fa-solid fa-lock"></i><input type="password" id="reg-pass" placeholder="Mot de passe" required></div>
+                <div class="choix-role">
+                    <p>Que souhaitez-vous faire ?</p>
+                    <label class="role-option"><input type="radio" name="role" value="lecteur" checked> <span>📖 Je veux lire</span></label>
+                    <label class="role-option"><input type="radio" name="role" value="poete"> <span>🪶 Je veux écrire</span></label>
+                </div>
+                <div class="groupe-input" id="zone-plume" style="display: none;"><i class="fa-solid fa-feather"></i><input type="text" id="reg-plume" placeholder="Votre Nom de Plume (Public)"></div>
+                <button type="button" id="btn-register-submit" class="bouton-tiktok">Créer mon compte</button>
+            </form>
+            <div class="separation"><span>OU</span></div>
+            <button id="btn-visiteur-libre" class="btn-secondaire" style="width: 100%;"><i class="fa-solid fa-eye"></i> Explorer librement sans compte</button>
+        </div>
+
+        <div id="mes-histoires" class="mur-profil"></div>
+        <!-- 🔖 ZONE DES FAVORIS -->
+        <div id="mes-favoris" class="mur-profil" style="display: none;"></div>
+        <div id="mes-objectifs" class="mur-profil" style="display: none;"></div>
+        <div id="panneau-admin" class="mur-profil" style="display: none;"></div>
+
+    </main>
+
+    <div id="modal-edition-profil" class="modal-overlay" style="display: none;">
+        <div class="modal-contenu">
+            <h3>Modifier mon profil</h3>
+            <label style="margin-top: 15px; display: block; font-weight: 500; font-size: 14px; color: #475569;">Image de Profil</label>
+            <label class="zone-importation" style="padding: 10px; margin-bottom: 15px;">
+                <i class="fa-solid fa-camera"></i><span style="font-size: 13px;">Choisir une image...</span>
+                <input type="file" id="input-nouvel-avatar" accept="image/png, image/jpeg, image/jpg">
+            </label>
+            <label style="display: block; font-weight: 500; font-size: 14px; color: #475569; margin-bottom: 5px;">Votre Biographie</label>
+            <textarea id="input-nouvelle-bio" placeholder="Parlez-nous de vous..." style="width: 100%; height: 80px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: 'Poppins'; resize: vertical;"></textarea>
+            <div class="modal-actions">
+                <button id="btn-annuler-edition" class="btn-secondaire" style="flex: 1; padding: 10px;">Annuler</button>
+                <button id="btn-sauvegarder-edition" class="bouton-tiktok" style="flex: 1; padding: 10px;">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

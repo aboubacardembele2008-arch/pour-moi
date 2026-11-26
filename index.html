@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plume & Papier - Accueil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="barre-navigation">
+        <a href="index.html" class="lien-actif"><i class="fa-solid fa-book-open"></i> Accueil</a>
+        <a href="plume.html" id="nav-plume" style="display: none;"><i class="fa-solid fa-pen-nib"></i> Plume</a>
+        <a href="profil.html"><i class="fa-regular fa-user"></i> Mon Profil</a>
+    </nav>
+
+    <header class="en-tete">
+        <div class="animation-ecriture">
+            <h1 class="titre-machine">Le Salon de Lecture</h1>
+        </div>
+        <p class="sous-titre-fondu">Découvrez les œuvres de notre communauté, lisez, aimez et soutenez nos poètes.</p>
+    </header>
+
+    <main>
+        <div class="mur-titre">
+            <h2>Dernières publications</h2>
+        </div>
+
+        <!-- 🔍 NOUVEAU : BARRE DE RECHERCHE -->
+        <div class="zone-recherche">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="barre-recherche" placeholder="Rechercher par titre ou auteur...">
+        </div>
+
+        <div id="mur-des-histoires">
+            <!-- Rempli par app.js -->
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
